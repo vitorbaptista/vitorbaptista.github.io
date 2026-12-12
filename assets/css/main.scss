@@ -57,14 +57,16 @@ a { color: var(--link); text-underline-offset: .18em; }
 .masthead a, .home h2 a { text-decoration: none; }
 .masthead a:hover, .home h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 
-select {
+.theme-toggle {
+  display: inline-flex;
   color: var(--link);
-  background: var(--paper);
+  background: none;
   border: 0;
-  font: 14px Arial, sans-serif;
-  padding: 4px 0;
+  padding: 4px;
   cursor: pointer;
 }
+.theme-toggle .off { display: none; }
+.theme-toggle[aria-pressed="true"] .off { display: inline; }
 
 .home .masthead {
   border-bottom: 1px solid var(--rule);

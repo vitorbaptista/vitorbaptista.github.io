@@ -27,19 +27,26 @@
           <a href="mailto:{{ site.email }}">Contato</a>
           {% include links.html %}
         {% endif %}
-        <select aria-label="Tema de leitura" hidden>
-          <option value="system">Sistema</option>
-          <option value="light">Claro</option>
-          <option value="dark">Escuro</option>
-        </select>
+        <button type="button" class="theme-toggle" aria-label="Alternar tema escuro" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+            <path class="off" d="M3 3l18 18"/>
+          </svg>
+        </button>
         <script>
-          const picker = document.querySelector('.masthead select');
+          const toggle = document.querySelector('.theme-toggle');
           const root = document.documentElement;
-          picker.value = root.dataset.theme || 'system';
-          picker.hidden = false;
-          picker.addEventListener('change', () => {
-            root.dataset.theme = picker.value;
-            try { localStorage.setItem('theme', picker.value); } catch {}
+          const dark = matchMedia('(prefers-color-scheme: dark)');
+          const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : dark.matches;
+          const sync = () => toggle.setAttribute('aria-pressed', isDark());
+          sync();
+          toggle.hidden = false;
+          dark.addEventListener('change', sync);
+          toggle.addEventListener('click', () => {
+            root.dataset.theme = isDark() ? 'light' : 'dark';
+            try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+            sync();
           });
         </script>
       </nav>
