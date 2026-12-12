@@ -1,38 +1,139 @@
 ---
-# Let's add a comment to make this file sass-y.
-# Change this file for any custom CSS.
 ---
 
-/* We need to add display:inline in order to align the '>>' of the 'read more' link */
-.post-excerpt p {
-	display:inline;
+:root {
+  color-scheme: light;
+  --paper: #efefeb;
+  --ink: #252525;
+  --title: #191919;
+  --link: #125b40;
+  --rule: color-mix(in srgb, var(--ink) 24%, transparent);
 }
 
-// Import partials from `sass_dir` (defaults to `_sass`)
-@import
-	"syntax"
-;
+@mixin dark {
+  color-scheme: dark;
+  --paper: #222426;
+  --ink: #cccac5;
+  --title: #dad8d3;
+  --link: #83c6a4;
 
-.post-footer .author-profiles {
-    float: right;
+  article img { filter: brightness(.77); }
 }
 
-.post-footer .author-profiles a {
-    font-size: 1.8rem;
-    display: inline-block;
-    margin: 1rem 1.6rem 1.6rem 0;
-    color: #BBC7CC;
-    text-decoration: none;
+:root[data-theme="dark"] { @include dark; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { @include dark; }
 }
 
-.post-footer .author-profiles a:hover {
-    color: #50585D;
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 19px/1.52 Georgia, serif;
+  overflow-wrap: anywhere;
 }
 
-.no-cover.main-header {
-    background: #0B486B;
+main { width: min(680px, 90%); margin: 56px auto; }
+a { color: var(--link); text-underline-offset: .18em; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+::selection { color: var(--paper); background: var(--title); }
 
-    .page-title {
-        color: #F9F2E7;
-    }
+.masthead, nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  font: 15px Arial, sans-serif;
+}
+
+.masthead {
+  justify-content: space-between;
+  margin-bottom: 48px;
+}
+
+.masthead a, .home h2 a { text-decoration: none; }
+.masthead a:hover, .home h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+
+select {
+  color: var(--link);
+  background: var(--paper);
+  border: 0;
+  font: 14px Arial, sans-serif;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.home .masthead {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 22px;
+  margin-bottom: 42px;
+}
+
+.home h1, .name {
+  margin: 0;
+  color: var(--title);
+  font: bold 23px Arial, sans-serif;
+  letter-spacing: -.04em;
+}
+
+.name { font: 710 20px system-ui, sans-serif; letter-spacing: -.03em; }
+.home article { margin-bottom: 36px; }
+.home h2 {
+  font: bold clamp(23px, 3vw, 28px)/1.22 Arial, sans-serif;
+  letter-spacing: -.028em;
+  text-wrap: pretty;
+  margin: 0 0 8px;
+}
+
+.home p { margin: 0; }
+.pagination { justify-content: space-between; border-top: 1px solid var(--rule); padding-top: 20px; }
+
+.reading { font: 19px/1.57 system-ui, sans-serif; letter-spacing: -.012em; }
+.reading article { font-size: 21px; line-height: 1.58; }
+.reading h1 {
+  color: var(--title);
+  font-size: clamp(34px, 5vw, 46px);
+  letter-spacing: -.038em;
+  line-height: 1.15;
+  text-wrap: pretty;
+  margin: 8px 0 30px;
+}
+
+.reading h2, .reading h3 { line-height: 1.2; }
+.reading p { margin: 0 0 1.2em; }
+time, footer { font: 16px/1.57 system-ui, sans-serif; letter-spacing: 0; }
+.author { margin-top: 48px; border-top: 1px solid var(--rule); padding-top: 28px; }
+.author p { margin: 6px 0 10px; }
+.license { margin-top: 48px; font-size: 14px; }
+
+blockquote { margin: 24px 0; padding-left: 20px; border-left: 3px solid var(--link); }
+img, video, iframe { max-width: 100%; }
+img, video { height: auto; }
+iframe[src*="youtube"] { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+figure { margin-inline: 0; }
+
+pre, table {
+  overflow-wrap: normal;
+  display: block;
+  overflow: auto;
+  background: color-mix(in srgb, var(--ink) 6%, var(--paper));
+  padding: 14px;
+  font: 15px/1.6 monospace;
+  border-radius: 6px;
+}
+
+td, th { padding: 3px 10px; text-align: left; }
+th { white-space: nowrap; border-bottom: 1px solid var(--link); }
+code { font-size: .88em; }
+pre code { font-size: inherit; }
+
+@media (max-width: 700px) {
+  main { margin-top: 28px; }
+  body, .reading article { font-size: 18px; }
+  .masthead, nav { gap: 14px; font-size: 14px; }
+  .home .masthead, .masthead { margin-bottom: 28px; }
+  .name { font-size: 17px; }
 }
