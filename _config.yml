@@ -22,11 +22,8 @@ github: vitorbaptista
 twitter: vitorbaptista
 email: vitor@vitorbaptista.com
 linkedin: vitorbaptista
-mastodon:
-  instance: sigmoid.social
-  handle: vitor
 
 # Details for the RSS feed generator
 url:            'https://vitorbaptista.com'
 author:         'Vitor Baptista'
-author_bio: 'Software engineer passioned for civic hacking, free software, data visualization, and all the ways of improving our world through technology.'
+author_bio: 'Engenheiro de software apaixonado por tecnologia cívica, software livre, visualização de dados e todas as formas de melhorar o mundo por meio da tecnologia.'

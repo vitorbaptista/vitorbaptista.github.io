@@ -1,9 +1,8 @@
 <footer class="author">
   <strong>{{ site.author }}</strong>
-  <p>Escrevo sobre programação, dados abertos e coisas que encontro pela internet.</p>
+  <p>{{ site.author_bio }}</p>
   <nav aria-label="Links do autor">
     {% include links.html %}
-    <a rel="me" href="https://{{ site.mastodon.instance }}/@{{ site.mastodon.handle }}">Mastodon</a>
     <a rel="me" href="https://www.linkedin.com/in/{{ site.linkedin }}">LinkedIn</a>
     <a rel="me" href="https://twitter.com/{{ site.twitter }}">Twitter</a>
   </nav>
